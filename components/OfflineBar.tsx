@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useOffline } from '@/lib/connection';
 
-/** The bar across the top of Home: offline mode, or else that the app has moved. Its height goes in --bar (app/globals.css), which Home starts below. */
+/** The bar across the top of Home in offline mode. Its height goes in --bar (app/globals.css), which Home starts below. */
 export function OfflineBar() {
   const offline = useOffline();
   const ref = useRef<HTMLDivElement>(null);
@@ -22,17 +22,9 @@ export function OfflineBar() {
   return (
     // Always there, so a screen reader announces the message when it appears.
     <div ref={ref} role="status" className="fixed inset-x-0 top-0 z-[9]">
-      {offline ? (
+      {offline && (
         <p className="m-0 bg-accent px-4 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top))] text-center text-[13px] leading-snug text-white">
           You are in offline mode. Everything still works, except voice recognition. Either type your answers or use your keyboard&rsquo;s voice typing tool.
-        </p>
-      ) : (
-        <p className="m-0 bg-accent px-4 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top))] text-center text-[13px] leading-snug text-white">
-          Catechesis has moved to{' '}
-          <a href="https://catechesis.co.uk" className="font-semibold text-white underline underline-offset-2">
-            catechesis.co.uk
-          </a>
-          . To keep your progress, export it here in Settings, then import it there.
         </p>
       )}
     </div>
